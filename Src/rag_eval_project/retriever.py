@@ -15,6 +15,7 @@ DATA_DIR = "Data"
 DB_DIR = "qdrant_db"
 COLLECTION_NAME = "rag_eval"
 
+
 def data_load_transcript():
     docs = []
     for path in glob.glob(f"{DATA_DIR}/*.vtt"):
