@@ -71,7 +71,7 @@ def retriever_helper():
 
 if __name__ == "__main__":
     retriever = retriever_helper()
-    result = retriever.invoke("what is FastAPI")
+    result = retriever.invoke("what is regression testing")
     for r in result:
         print(f"[session{r.metadata['session']}] {r.page_content[:150]}...\n")
 
