@@ -75,4 +75,10 @@ def generator(question, context):
     content = "\n\n".join(context)
     return chain.invoke({"question" : question, "context": content})
 
+def generator_stream(question, context):
+    "generator the grounded answer for the question from context"
+    content = "\n\n".join(context)
+    for chunk in chain.stream({"question" : question, "context": content}):
+        yield chunk
+
 
