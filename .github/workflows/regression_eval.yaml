@@ -19,10 +19,10 @@ jobs:
           enabled-cache: true
 
       - name: install dependencies
-        run: uv sync --locked
+        run: uv sync --locked --no-install-project
 
       - name: run the suite
-        run: uv run --locked python -m evals.run_suite
+        run: uv run --no-sync python -m evals.run_suite
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE: "300"
